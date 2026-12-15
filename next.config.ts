@@ -1,12 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  experimental: {
-    agentFeedback: true,
-  },
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Cache Components is off for now: most ATR pages depend on the logged-in
+  // user's cookies, so the benefit is small and it adds extra setup work.
+  // Next.js plans to make it standard in a future major release.
+  cacheComponents: false,
   turbopack: {
     rules: {
       "*.css": {
